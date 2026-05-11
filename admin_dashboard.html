@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Admin Dashboard | NOVE</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a96e;
+      --black: #0a0a0a;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --sidebar-width: 280px;
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+      --success: #2ecc71;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f4f2ef;
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(145deg, #0c0c0c 0%, #111 100%);
+      color: var(--white);
+      padding: 32px 20px;
+      z-index: 1000;
+      overflow-y: auto;
+      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.35em;
+      text-align: center;
+      margin-bottom: 38px;
+      color: var(--gold);
+      display: block;
+      font-weight: 300;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sidebar-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 25px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid rgba(255, 215, 150, 0.65);
+      background: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .user-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .user-role {
+      font-size: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 18px;
+      color: #b0b0b0;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+      margin-bottom: 6px;
+      border-left: 2px solid transparent;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 24px;
+      font-size: 16px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    .nav-link.logout-btn {
+      margin-top: 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 25px;
+      color: #e0a1a1;
+    }
+
+    .nav-link.logout-btn:hover {
+      background: rgba(224, 161, 161, 0.1);
+      color: #ffbcbc;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 40px 48px;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      margin-bottom: 40px;
+    }
+
+    .header-section h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.3px;
+    }
+
+    .header-section p {
+      color: var(--gray);
+      font-size: 13px;
+      letter-spacing: 0.2px;
+      margin-top: 5px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #ece8e2;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      background: #f7f4ef;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 32px;
+    }
+
+    .content-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      border: 1px solid #ece8e2;
+    }
+
+    .content-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .content-card h2 i {
+      color: var(--gold);
+      font-size: 22px;
+    }
+
+    .data-list {
+      list-style: none;
+    }
+
+    .data-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0ede8;
+    }
+
+    .data-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .item-info p {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .item-value {
+      text-align: right;
+    }
+
+    .value-main {
+      font-weight: 600;
+      font-size: 14px;
+      display: block;
+    }
+
+    .value-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .view-all-btn {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .view-all-btn:hover {
+      letter-spacing: 0.2em;
+      color: var(--black);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+      }
+
+      .sidebar ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 28px 20px;
+      }
+      
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% set first_name = current_user.first_name or '' %}
+  {% set full_name = (first_name ~ ' ' ~ (current_user.last_name or '')).strip() or current_user.username or 'Admin' %}
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">NOVE ADMIN</div>
+    <div class="sidebar-profile">
+      <div class="avatar">
+        <img src="{{ url_for('static', filename='img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg') }}" alt="Admin">
+      </div>
+      <div class="user-name">{{ full_name }}</div>
+      <div class="user-role">Administrator</div>
+    </div>
+
+    <ul>
+      <li><a href="{{ url_for('admin_dashboard') }}" class="nav-link active"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+      <li><a href="{{ url_for('admin_manage_products') }}" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Products</a></li>
+      <li><a href="{{ url_for('admin_manage_categories') }}" class="nav-link"><i class="fa-solid fa-list"></i> Categories</a></li>
+      <li><a href="{{ url_for('admin_manage_orders') }}" class="nav-link"><i class="fa-solid fa-box-open"></i> Orders</a></li>
+      <li><a href="{{ url_for('admin_manage_customers') }}" class="nav-link"><i class="fa-solid fa-users"></i> Customers</a></li>
+      <li><a href="{{ url_for('admin_inventory') }}" class="nav-link"><i class="fa-solid fa-warehouse"></i> Inventory</a></li>
+      <li><a href="{{ url_for('admin_payments') }}" class="nav-link"><i class="fa-solid fa-credit-card"></i> Payments</a></li>
+      <li><a href="{{ url_for('admin_offers') }}" class="nav-link"><i class="fa-solid fa-tag"></i> Offers</a></li>
+      <li><a href="{{ url_for('admin_reports') }}" class="nav-link"><i class="fa-solid fa-chart-line"></i> Reports</a></li>
+      <li><a href="{{ url_for('admin_profile') }}" class="nav-link"><i class="fa-solid fa-user-gear"></i> Profile</a></li>
+      <li><a href="{{ url_for('logout') }}" class="nav-link logout-btn"><i class="fa-solid fa-door-open"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="header-section">
+      <h1>Atelier Overview</h1>
+      <p>Welcome back, {{ first_name or 'Admin' }}. Managing the legacy of NOVE.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+        <span class="stat-label">Total Users</span>
+        <span class="stat-value">{{ stats.total_users }}</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-shopping-cart"></i></div>
+        <span class="stat-label">Total Orders</span>
+        <span class="stat-value">{{ stats.total_orders }}</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <span class="stat-label">Revenue Summary</span>
+        <span class="stat-value">Rs. {{ "{:,.0f}".format(stats.total_revenue) }}</span>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="content-card">
+        <h2><i class="fa-solid fa-boxes-stacked"></i> Inventory Status</h2>
+        <div class="data-list">
+          {% for cat, count in cat_counts.items() %}
+          <div class="data-item">
+            <div class="item-info">
+              <h4>{{ cat }} Collection</h4>
+              <p>Active elemental series</p>
+            </div>
+            <div class="item-value">
+              <span class="value-main">{{ count }} SKU(s)</span>
+              <span class="value-sub">In Stock</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <a href="{{ url_for('admin_manage_products') }}" class="view-all-btn">Manage Products <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="content-card">
+        <h2><i class="fa-solid fa-receipt"></i> Recent Orders</h2>
+        <div class="data-list">
+          {% if orders %}
+            {% for order in orders[:5] %}
+            <div class="data-item">
+              <div class="item-info">
+                <h4>#{{ order.order_id[-8:] }}</h4>
+                <p>{{ order.customer.first_name }} {{ order.customer.last_name }}</p>
+              </div>
+              <div class="item-value">
+                <span class="value-main">Rs. {{ "{:,.0f}".format(order.totals.total) }}</span>
+                <span class="value-sub">{{ order.status }}</span>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <p style="color: var(--gray); font-size: 13px;">No orders recorded yet.</p>
+          {% endif %}
+        </div>
+        <a href="{{ url_for('admin_manage_orders') }}" class="view-all-btn">View All Orders <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

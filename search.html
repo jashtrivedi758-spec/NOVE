@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Search | NOVE</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a96e;
+      --black: #0a0a0a;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --sidebar-width: 280px;
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f4f2ef;
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(145deg, #0c0c0c 0%, #111 100%);
+      color: var(--white);
+      padding: 32px 20px;
+      z-index: 1000;
+      overflow-y: auto;
+      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.35em;
+      text-align: center;
+      margin-bottom: 38px;
+      color: var(--gold);
+      display: block;
+      font-weight: 300;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sidebar-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 25px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid rgba(255, 215, 150, 0.65);
+      background: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .user-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .user-role {
+      font-size: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 18px;
+      color: #b0b0b0;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+      margin-bottom: 6px;
+      border-left: 2px solid transparent;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 24px;
+      font-size: 16px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    .nav-link.logout-btn {
+      margin-top: 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 25px;
+      color: #e0a1a1;
+    }
+
+    .nav-link.logout-btn:hover {
+      background: rgba(224, 161, 161, 0.1);
+      color: #ffbcbc;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 40px 48px 60px;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      margin-bottom: 40px;
+    }
+
+    .header-copy h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 4vw, 54px);
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .header-copy p {
+      color: var(--gray);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+      max-width: 620px;
+    }
+
+    .search-container {
+      position: relative;
+      max-width: 700px;
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 18px 24px 18px 56px;
+      background: var(--white);
+      border: 1px solid #ece8e2;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      color: var(--black);
+      outline: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(201, 169, 110, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 22px;
+      color: var(--gray);
+      font-size: 18px;
+    }
+
+    .search-results-info {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 24px;
+      letter-spacing: 0.04em;
+    }
+
+    .search-results-info b {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    /* Product Grid & Card Styles - EXACTLY AS BROWSER_BAGS.HTML */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid #ece8e2;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: rgba(201, 169, 110, 0.55);
+    }
+
+    .product-image-container {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+      background: #f7f4ef;
+    }
+
+    .product-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .product-card:hover .product-image-container img {
+      transform: scale(1.05);
+    }
+
+    .wishlist-overlay-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: var(--transition);
+      color: var(--gray);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .wishlist-overlay-btn:hover {
+      background: var(--white);
+      transform: scale(1.1);
+      color: #e74c3c;
+    }
+
+    .wishlist-overlay-btn.active {
+      color: #e74c3c;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-category {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .product-meta {
+      color: var(--gray);
+      font-size: 12px;
+      line-height: 1.7;
+      min-height: 40px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .product-price {
+      color: var(--black);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .product-action {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .product-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .view-btn,
+    .cart-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      border: none;
+    }
+
+    .view-btn {
+      background: #f7f4ef;
+      color: var(--black);
+    }
+
+    .cart-btn {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .view-btn:hover {
+      background: #ece6dd;
+    }
+
+    .cart-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 100px 20px;
+      background: var(--white);
+      border-radius: 28px;
+      border: 1px dashed #d1ccc5;
+      grid-column: 1 / -1;
+    }
+
+    .no-results i {
+      font-size: 48px;
+      color: #d1ccc5;
+      margin-bottom: 20px;
+    }
+
+    .no-results h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .no-results p {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 2000;
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 22px;
+      border-left: 3px solid var(--gold);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: 0.25s ease;
+      font-size: 12px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+      }
+
+      .sidebar ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 28px 20px 50px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .sidebar ul {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% set first_name = user.first_name or '' %}
+  {% set last_name = user.last_name or '' %}
+  {% set full_name = (first_name ~ ' ' ~ last_name).strip() or user.username or 'NOVE Member' %}
+  {% set role = user.role or 'Customer' %}
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">NOVE</div>
+    <div class="sidebar-profile">
+      <div class="avatar">
+        <img src="{{ url_for('static', filename='img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg') }}"
+          alt="{{ full_name }}">
+      </div>
+      <div class="user-name">{{ full_name }}</div>
+      <div class="user-role">{{ role }}</div>
+    </div>
+
+    <ul>
+      <li><a href="{{ url_for('customer_dashboard') }}" class="nav-link"><i class="fa-regular fa-compass"></i> Home</a>
+      </li>
+      <li><a href="{{ url_for('browse_bags') }}" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Browse
+          Bags</a></li>
+      <li><a href="{{ url_for('search') }}" class="nav-link active"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+      </li>
+      <li><a href="{{ url_for('cart') }}" class="nav-link"><i class="fa-solid fa-shopping-cart"></i> Cart</a></li>
+      <li><a href="{{ url_for('checkout') }}" class="nav-link"><i class="fa-regular fa-credit-card"></i> Checkout</a>
+      </li>
+      <li><a href="{{ url_for('my_orders') }}" class="nav-link"><i class="fa-solid fa-receipt"></i> My Orders</a></li>
+      <li><a href="{{ url_for('wishlist') }}" class="nav-link"><i class="fa-regular fa-heart"></i> Wishlist</a></li>
+      <li><a href="{{ url_for('profile') }}" class="nav-link"><i class="fa-solid fa-user-circle"></i> Profile</a></li>
+      <li><a href="{{ url_for('logout') }}" class="nav-link logout-btn"><i
+            class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <section class="header-section">
+      <div class="header-copy">
+        <h1>Discover Your Piece</h1>
+        <p>Find the perfect companion for your journey. Search through our elemental collections.</p>
+      </div>
+
+      <div class="search-container">
+        <form action="{{ url_for('search') }}" method="GET" class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" name="q" class="search-input" placeholder="Search by name, category, or brand..." 
+                 value="{{ query or '' }}" autofocus>
+        </form>
+      </div>
+
+      {% if query %}
+      <div class="search-results-info">
+        Showing results for <b>"{{ query }}"</b> ({{ results|length }} items found)
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="product-grid">
+      {% for product in results %}
+      <article class="product-card">
+        <div class="product-image-container">
+          <a href="{{ url_for('product_details', story=product.story) }}">
+            <img src="{{ url_for('static', filename='img/' ~ product.img) }}" alt="{{ product.name }}">
+          </a>
+          <button class="wishlist-overlay-btn" data-product-id="{{ product.id }}" title="Add to Wishlist">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">{{ product.category }}</div>
+          <div class="product-name">{{ product.name }}</div>
+          <div class="product-meta">Grounded luxury from the {{ product.brand }} family. Crafted for enduring style.</div>
+          <div class="product-footer">
+            <span class="product-price">Rs. {{ "{:,}".format(product.amount) }}</span>
+            <span class="product-action">{{ product.brand }}</span>
+          </div>
+          <div class="product-buttons">
+            <a href="{{ url_for('product_details', story=product.story) }}" class="view-btn">View</a>
+            <button class="cart-btn" data-product-id="{{ product.id }}">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+      {% else %}
+      {% if query %}
+      <div class="no-results">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h2>No pieces found</h2>
+        <p>We couldn't find any products matching "{{ query }}". Try a different search term or explore by element.</p>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    // Add to Cart
+    document.querySelectorAll('.cart-btn').forEach(button => {
+      button.addEventListener('click', async () => {
+        const productId = button.getAttribute('data-product-id');
+        button.disabled = true;
+        const originalText = button.textContent;
+        button.textContent = 'Adding...';
+
+        try {
+          const response = await fetch('/api/cart/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId })
+          });
+          const data = await response.json();
+          showToast(data.message || 'Added to cart');
+        } catch (error) {
+          showToast('Connection error');
+        } finally {
+          button.disabled = false;
+          button.textContent = originalText;
+        }
+      });
+    });
+
+    // Wishlist
+    document.querySelectorAll('.wishlist-overlay-btn').forEach(button => {
+      button.addEventListener('click', async () => {
+        const productId = button.getAttribute('data-product-id');
+        const icon = button.querySelector('i');
+
+        try {
+          const response = await fetch('/api/wishlist/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId })
+          });
+          const data = await response.json();
+          if (data.success) {
+            icon.classList.remove('fa-regular');
+            icon.classList.add('fa-solid');
+            button.classList.add('active');
+          }
+          showToast(data.message);
+        } catch (error) {
+          showToast('Connection error');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

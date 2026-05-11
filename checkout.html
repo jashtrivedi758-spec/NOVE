@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Checkout | NOVE</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a96e;
+      --black: #0a0a0a;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --sidebar-width: 280px;
+      --shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+      --danger: #e74c3c;
+      --success: #2ecc71;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f8f9fa;
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: #111;
+      color: var(--white);
+      padding: 30px 20px;
+      z-index: 1000;
+      overflow-y: auto;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      letter-spacing: 0.3em;
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--gold);
+      display: block;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .nav-item {
+      margin-bottom: 5px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 15px;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      border-radius: 10px;
+    }
+
+    .nav-link i {
+      width: 20px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--white);
+      background: rgba(201, 169, 110, 0.2);
+      transform: translateX(5px);
+    }
+
+    .nav-link.active {
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .logout-item {
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 40px;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .header-section h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 400;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 30px;
+    }
+
+    .content-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      border: 1px solid #eee;
+    }
+
+    .content-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      background: white;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Payment Option Cards */
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      border: 1px solid #eee;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .payment-option:hover {
+      border-color: var(--gold);
+      background: #fcfaf6;
+    }
+
+    .payment-option input {
+      accent-color: var(--gold);
+    }
+
+    .method-icon {
+      font-size: 20px;
+      color: var(--gold);
+      width: 30px;
+      text-align: center;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-size: 13px;
+    }
+
+    .summary-total {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid #f8f9fa;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-weight: 600;
+    }
+
+    .btn.primary {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn.primary:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .payment-fields {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: #fafafa;
+      border-radius: 15px;
+    }
+
+    .payment-fields.active {
+      display: block;
+    }
+
+    @media (max-width: 1024px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 70px;
+        padding: 20px 10px;
+      }
+
+      .sidebar-logo,
+      .nav-link span {
+        display: none;
+      }
+
+      .main-content {
+        margin-left: 70px;
+      }
+
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <a href="{{ url_for('customer_dashboard') }}" class="sidebar-logo">NOVE</a>
+    <ul>
+      <li class="nav-item">
+        <a href="{{ url_for('customer_dashboard') }}" class="nav-link">
+          <i class="fa-solid fa-gauge"></i> <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('browse_bags') }}" class="nav-link">
+          <i class="fa-solid fa-bag-shopping"></i> <span>Browse Bags</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('my_orders') }}" class="nav-link">
+          <i class="fa-solid fa-receipt"></i> <span>My Orders</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('wishlist') }}" class="nav-link">
+          <i class="fa-solid fa-heart"></i> <span>Wishlist</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('profile') }}" class="nav-link">
+          <i class="fa-solid fa-user-circle"></i> <span>Profile Settings</span>
+        </a>
+      </li>
+      <li class="nav-item logout-item">
+        <a href="{{ url_for('logout') }}" class="nav-link">
+          <i class="fa-solid fa-door-open"></i> <span>Logout</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="header-section">
+      <h1>Checkout</h1>
+      <div class="user-welcome">
+        <span style="font-size: 13px; color: var(--gray);">Secure encrypted payment</span>
+      </div>
+    </div>
+
+    <div class="checkout-grid">
+      <section>
+        <div class="content-card">
+          <h2><i class="fa-solid fa-location-dot" style="color: var(--gold);"></i> Shipping Information</h2>
+          <div class="grid-two">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="firstName" value="{{ user.first_name or '' }}">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lastName" value="{{ user.last_name or '' }}">
+            </div>
+          </div>
+          <div class="grid-two">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="email" value="{{ user.email or '' }}">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" id="phone" value="{{ user.phone or '' }}">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Detailed Address</label>
+            <textarea id="address"
+              style="width: 100%; height: 80px; padding: 12px; border: 1px solid #eee; border-radius: 10px; font-family: inherit; resize: none;"></textarea>
+          </div>
+          <div class="grid-two">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" id="city">
+            </div>
+            <div class="form-group">
+              <label>State</label>
+              <input type="text" id="state">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Pincode / ZIP</label>
+            <input type="text" id="pincode">
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h2><i class="fa-solid fa-credit-card" style="color: var(--gold);"></i> Payment Method</h2>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="cod" checked>
+              <i class="fa-solid fa-truck-fast method-icon"></i>
+              <div>
+                <div style="font-weight: 600; font-size: 14px;">Cash On Delivery</div>
+                <div style="font-size: 11px; color: var(--gray);">Pay when you receive your NOVE bag</div>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="card">
+              <i class="fa-solid fa-credit-card method-icon"></i>
+              <div>
+                <div style="font-weight: 600; font-size: 14px;">Credit / Debit Card</div>
+                <div style="font-size: 11px; color: var(--gray);">Securely pay with Visa or Mastercard</div>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="upi">
+              <i class="fa-solid fa-mobile-screen method-icon"></i>
+              <div>
+                <div style="font-weight: 600; font-size: 14px;">UPI Payment</div>
+                <div style="font-size: 11px; color: var(--gray);">GPay, PhonePe, or BHIM</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="payment-fields" id="cardFields">
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000">
+            </div>
+            <div class="grid-two">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" id="expiryDate" placeholder="MM/YY">
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" id="cvv" placeholder="***">
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-fields" id="upiFields">
+            <div class="form-group">
+              <label>UPI ID</label>
+              <input type="text" id="upiValue" placeholder="username@bank">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="content-card">
+          <h2 style="font-size: 20px;">Order Summary</h2>
+          <div style="margin-top: 20px;">
+            {% for item in cart %}
+            <div class="summary-item">
+              <span>{{ item.name }} (x{{ item.quantity }})</span>
+              <span>Rs. {{ "{:,}".format(item.amount * item.quantity) }}</span>
+            </div>
+            {% endfor %}
+            <div class="summary-item" style="color: var(--gray); margin-top: 20px;">
+              <span>Subtotal</span>
+              <span>Rs. {{ "{:,}".format(totals.subtotal) }}</span>
+            </div>
+            <div class="summary-item" style="color: var(--gray);">
+              <span>Shipping</span>
+              <span>{% if totals.shipping == 0 %}FREE{% else %}Rs. {{ "{:,}".format(totals.shipping) }}{% endif
+                %}</span>
+            </div>
+            <div class="summary-item" style="color: var(--gray);">
+              <span>Estimated Tax (GST)</span>
+              <span>Rs. {{ "{:,}".format(totals.tax) }}</span>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span style="color: var(--gold);">Rs. {{ "{:,}".format(totals.total) }}</span>
+            </div>
+            <button class="btn primary" style="margin-top: 30px;" id="payBtn">Place Order</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const paymentInputs = document.querySelectorAll('input[name="paymentMethod"]');
+    const cardFields = document.getElementById('cardFields');
+    const upiFields = document.getElementById('upiFields');
+
+    paymentInputs.forEach(input => {
+      input.addEventListener('change', (e) => {
+        cardFields.classList.toggle('active', e.target.value === 'card');
+        upiFields.classList.toggle('active', e.target.value === 'upi');
+      });
+    });
+
+    document.getElementById('payBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('payBtn');
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+
+      const payload = {
+        first_name: document.getElementById('firstName').value,
+        last_name: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        city: document.getElementById('city').value,
+        state: document.getElementById('state').value,
+        pincode: document.getElementById('pincode').value,
+        payment_method: document.querySelector('input[name="paymentMethod"]:checked').value
+      };
+
+      try {
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (data.success) {
+          window.location.href = data.redirect_url;
+        } else {
+          alert(data.message);
+          btn.disabled = false;
+          btn.textContent = 'Place Order';
+        }
+      } catch (err) {
+        alert('Order processing failed. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Place Order';
+      }
+    });
+  </script>
+</body>
+
+</html>

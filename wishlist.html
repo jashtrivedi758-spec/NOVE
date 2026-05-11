@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>My Wishlist | NOVE</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a96e;
+      --black: #0a0a0a;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --sidebar-width: 280px;
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f4f2ef;
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(145deg, #0c0c0c 0%, #111 100%);
+      color: var(--white);
+      padding: 32px 20px;
+      z-index: 1000;
+      overflow-y: auto;
+      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.35em;
+      text-align: center;
+      margin-bottom: 38px;
+      color: var(--gold);
+      display: block;
+      font-weight: 300;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sidebar-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 25px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid rgba(255, 215, 150, 0.65);
+      background: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .user-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .user-role {
+      font-size: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 18px;
+      color: #b0b0b0;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+      margin-bottom: 6px;
+      border-left: 2px solid transparent;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 24px;
+      font-size: 16px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    .nav-link.logout-btn {
+      margin-top: 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 25px;
+      color: #e0a1a1;
+    }
+
+    .nav-link.logout-btn:hover {
+      background: rgba(224, 161, 161, 0.1);
+      color: #ffbcbc;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 40px 48px 60px;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      margin-bottom: 40px;
+    }
+
+    .header-section h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 4vw, 54px);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .header-section p {
+      color: var(--gray);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid #ece8e2;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-image-container {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .remove-wishlist-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      color: #e74c3c;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: var(--transition);
+    }
+
+    .remove-wishlist-btn:hover {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-category {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .product-price {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .product-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cart-btn {
+      flex: 1;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 12px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cart-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .empty-wishlist {
+      text-align: center;
+      padding: 100px 20px;
+      background: white;
+      border-radius: 24px;
+      border: 1px dashed #d1cfcb;
+    }
+
+    .empty-wishlist i {
+      font-size: 64px;
+      color: #ddd;
+      margin-bottom: 24px;
+    }
+
+    .empty-wishlist h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .empty-wishlist p {
+      color: var(--gray);
+      margin-bottom: 30px;
+    }
+
+    .browse-btn {
+      display: inline-block;
+      background: var(--black);
+      color: white;
+      padding: 16px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .browse-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .toast {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 2000;
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 22px;
+      border-left: 3px solid var(--gold);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: 0.25s ease;
+      font-size: 12px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% set first_name = user.first_name or '' %}
+  {% set last_name = user.last_name or '' %}
+  {% set full_name = (first_name ~ ' ' ~ last_name).strip() or user.username or 'NOVE Member' %}
+  {% set role = user.role or 'Customer' %}
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">NOVE</div>
+    <div class="sidebar-profile">
+      <div class="avatar">
+        <img src="{{ url_for('static', filename='img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg') }}" alt="{{ full_name }}">
+      </div>
+      <div class="user-name">{{ full_name }}</div>
+      <div class="user-role">{{ role }}</div>
+    </div>
+
+    <ul>
+      <li><a href="{{ url_for('customer_dashboard') }}" class="nav-link"><i class="fa-regular fa-compass"></i> Home</a></li>
+      <li><a href="{{ url_for('browse_bags') }}" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Browse Bags</a></li>
+      <li><a href="{{ url_for('product_details') }}" class="nav-link"><i class="fa-solid fa-image"></i> Product Details</a></li>
+      <li><a href="{{ url_for('search') }}" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
+      <li><a href="{{ url_for('cart') }}" class="nav-link"><i class="fa-solid fa-shopping-cart"></i> Cart</a></li>
+      <li><a href="{{ url_for('checkout') }}" class="nav-link"><i class="fa-regular fa-credit-card"></i> Checkout</a></li>
+      <li><a href="{{ url_for('my_orders') }}" class="nav-link"><i class="fa-solid fa-receipt"></i> My Orders</a></li>
+      <li><a href="{{ url_for('wishlist') }}" class="nav-link active"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+      <li><a href="{{ url_for('profile') }}" class="nav-link"><i class="fa-solid fa-user-circle"></i> Profile</a></li>
+      <li><a href="{{ url_for('logout') }}" class="nav-link logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <section class="header-section">
+      <h1>My Wishlist</h1>
+      <p>Your curated collection of NOVE essentials.</p>
+    </section>
+
+    {% if wishlist %}
+    <div class="product-grid">
+      {% for product in wishlist %}
+      <article class="product-card" id="card-{{ product.id }}">
+        <div class="product-image-container">
+          <div class="product-image">
+            <img src="{{ url_for('static', filename='img/' ~ product.img) }}" alt="{{ product.name }}">
+          </div>
+          <button class="remove-wishlist-btn" data-product-id="{{ product.id }}" title="Remove from Wishlist">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">{{ product.category }}</div>
+          <div class="product-name">{{ product.name }}</div>
+          <span class="product-price">Rs. {{ "{:,.0f}".format(product.amount) }}</span>
+          <div class="product-buttons">
+            <button class="cart-btn" data-product-id="{{ product.id }}">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-wishlist">
+      <i class="fa-regular fa-heart"></i>
+      <h2>Your wishlist is empty</h2>
+      <p>Explore our collection and save your favorites for later.</p>
+      <a href="{{ url_for('browse_bags') }}" class="browse-btn">Browse Collection</a>
+    </div>
+    {% endif %}
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Remove from Wishlist
+    document.querySelectorAll('.remove-wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const productId = btn.getAttribute('data-product-id');
+        try {
+          const response = await fetch('/api/wishlist/remove', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId })
+          });
+          const data = await response.json();
+          if (response.ok && data.success) {
+            showToast(data.message);
+            document.getElementById(`card-${productId}`).remove();
+            if (document.querySelectorAll('.product-card').length === 0) {
+              location.reload(); // Show empty state
+            }
+          }
+        } catch (error) {
+          showToast('Error removing item.');
+        }
+      });
+    });
+
+    // Add to Cart from Wishlist
+    document.querySelectorAll('.cart-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const productId = btn.getAttribute('data-product-id');
+        btn.disabled = true;
+        btn.textContent = 'Adding...';
+        
+        try {
+          const response = await fetch('/api/cart/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId })
+          });
+          const data = await response.json();
+          if (response.ok && data.success) {
+            showToast(data.message);
+          }
+        } catch (error) {
+          showToast('Error adding to cart.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Add to Cart';
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

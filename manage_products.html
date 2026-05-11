@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Manage Products | NOVE Admin</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a96e;
+      --black: #0a0a0a;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --sidebar-width: 280px;
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+      --success: #2ecc71;
+      --danger: #e74c3c;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f4f2ef;
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(145deg, #0c0c0c 0%, #111 100%);
+      color: var(--white);
+      padding: 32px 20px;
+      z-index: 1000;
+      overflow-y: auto;
+      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.35em;
+      text-align: center;
+      margin-bottom: 38px;
+      color: var(--gold);
+      display: block;
+      font-weight: 300;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sidebar-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 25px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid rgba(255, 215, 150, 0.65);
+      background: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .user-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .user-role {
+      font-size: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 18px;
+      color: #b0b0b0;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+      margin-bottom: 6px;
+      border-left: 2px solid transparent;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 24px;
+      font-size: 16px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    .nav-link.logout-btn {
+      margin-top: 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 25px;
+      color: #e0a1a1;
+    }
+
+    .nav-link.logout-btn:hover {
+      background: rgba(224, 161, 161, 0.1);
+      color: #ffbcbc;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 40px 48px;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .header-section h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.3px;
+    }
+
+    .add-btn {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .add-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .content-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      border: 1px solid #ece8e2;
+    }
+
+    .content-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .content-card h2 i {
+      color: var(--gold);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray);
+      border-bottom: 2px solid #f0ede8;
+    }
+
+    td {
+      padding: 20px 16px;
+      border-bottom: 1px solid #f0ede8;
+      vertical-align: middle;
+    }
+
+    .product-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #f7f4ef;
+      border: 1px solid #eee;
+    }
+
+    .category-badge {
+      font-size: 10px;
+      padding: 6px 14px;
+      background: #f7f4ef;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .price-text {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid #f0ede8;
+      color: var(--gray);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-right: 8px;
+      text-decoration: none;
+    }
+
+    .action-btn:hover {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .action-btn.delete:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .modal-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 600px;
+      border-radius: 32px;
+      padding: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--gray);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      color: var(--gray);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid #ece8e2;
+      background: #f7f4ef;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      border-radius: 40px;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 32px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .submit-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+      }
+
+      .sidebar ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 28px 20px 60px;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-group.full {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% set first_name = current_user.first_name or '' %}
+  {% set full_name = (first_name ~ ' ' ~ (current_user.last_name or '')).strip() or current_user.username or 'Admin' %}
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">NOVE ADMIN</div>
+    <div class="sidebar-profile">
+      <div class="avatar">
+        <img src="{{ url_for('static', filename='img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg') }}" alt="Admin">
+      </div>
+      <div class="user-name">{{ full_name }}</div>
+      <div class="user-role">Administrator</div>
+    </div>
+
+    <ul>
+      <li><a href="{{ url_for('admin_dashboard') }}" class="nav-link"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+      <li><a href="{{ url_for('admin_manage_products') }}" class="nav-link active"><i class="fa-solid fa-bag-shopping"></i> Products</a></li>
+      <li><a href="{{ url_for('admin_manage_categories') }}" class="nav-link"><i class="fa-solid fa-list"></i> Categories</a></li>
+      <li><a href="{{ url_for('admin_manage_orders') }}" class="nav-link"><i class="fa-solid fa-box-open"></i> Orders</a></li>
+      <li><a href="{{ url_for('admin_manage_customers') }}" class="nav-link"><i class="fa-solid fa-users"></i> Customers</a></li>
+      <li><a href="{{ url_for('admin_inventory') }}" class="nav-link"><i class="fa-solid fa-warehouse"></i> Inventory</a></li>
+      <li><a href="{{ url_for('admin_payments') }}" class="nav-link"><i class="fa-solid fa-credit-card"></i> Payments</a></li>
+      <li><a href="{{ url_for('admin_offers') }}" class="nav-link"><i class="fa-solid fa-tag"></i> Offers</a></li>
+      <li><a href="{{ url_for('admin_reports') }}" class="nav-link"><i class="fa-solid fa-chart-line"></i> Reports</a></li>
+      <li><a href="{{ url_for('admin_profile') }}" class="nav-link"><i class="fa-solid fa-user-gear"></i> Profile</a></li>
+      <li><a href="{{ url_for('logout') }}" class="nav-link logout-btn"><i class="fa-solid fa-door-open"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="header-section">
+      <h1>Manage Products</h1>
+      <button class="add-btn" id="openAddModal">
+        <i class="fa-solid fa-plus"></i> Add New Piece
+      </button>
+    </div>
+
+    <div class="content-card">
+      <h2><i class="fa-solid fa-bag-shopping"></i> Product Catalog</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product_id, product in catalog.items() %}
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 18px;">
+                <img src="{{ url_for('static', filename='img/' ~ product.img) }}" class="product-thumb" alt="{{ product.name }}">
+                <div>
+                  <div style="font-weight: 600; font-size: 14px;">{{ product.name }}</div>
+                  <div style="font-size: 11px; color: var(--gray);">ID: {{ product_id }}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="category-badge">{{ product.category }}</span></td>
+            <td><span class="price-text">Rs. {{ "{:,.0f}".format(product.amount) }}</span></td>
+            <td>
+              <button class="action-btn edit-btn" data-id="{{ product_id }}" title="Edit Product"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button class="action-btn delete" data-id="{{ product_id }}" title="Delete Product"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Product</h2>
+        <button class="close-modal" id="closeModal">&times;</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="formProductId">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Product Name</label>
+            <input type="text" id="pName" required placeholder="e.g. Ember Shoulder Bag">
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="pCategory">
+              <option value="Ember">Ember</option>
+              <option value="Aqua">Aqua</option>
+              <option value="Aero">Aero</option>
+              <option value="Terra">Terra</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price (Rs.)</label>
+            <input type="number" id="pPrice" required placeholder="21900">
+          </div>
+          <div class="form-group full">
+            <label>Image Filename</label>
+            <input type="text" id="pImage" required placeholder="bag_name.jpeg">
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Save Piece</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('productModal');
+    const openBtn = document.getElementById('openAddModal');
+    const closeBtn = document.getElementById('closeModal');
+    const form = document.getElementById('productForm');
+
+    openBtn.onclick = () => {
+      document.getElementById('modalTitle').innerText = 'Add New Product';
+      form.reset();
+      document.getElementById('formProductId').value = '';
+      modal.style.display = 'flex';
+    };
+
+    closeBtn.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = 'none'; };
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      alert('Product saved successfully (UI demo).');
+      modal.style.display = 'none';
+    };
+
+    document.querySelectorAll('.edit-btn').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.id;
+        document.getElementById('modalTitle').innerText = 'Edit Product: ' + id;
+        document.getElementById('formProductId').value = id;
+        modal.style.display = 'flex';
+      };
+    });
+
+    document.querySelectorAll('.delete').forEach(btn => {
+      btn.onclick = () => {
+        if(confirm('Are you sure you want to delete this product?')) {
+          alert('Product deleted (UI demo).');
+        }
+      };
+    });
+  </script>
+</body>
+
+</html>

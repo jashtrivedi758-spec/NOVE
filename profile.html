@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>My Profile | NOVE</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a96e;
+      --black: #0a0a0a;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --sidebar-width: 280px;
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f4f2ef;
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(145deg, #0c0c0c 0%, #111 100%);
+      color: var(--white);
+      padding: 32px 20px;
+      z-index: 1000;
+      overflow-y: auto;
+      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.35em;
+      text-align: center;
+      margin-bottom: 38px;
+      color: var(--gold);
+      display: block;
+      font-weight: 300;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sidebar-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 25px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid rgba(255, 215, 150, 0.65);
+      background: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .user-name-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .user-role {
+      font-size: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 18px;
+      color: #b0b0b0;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+      margin-bottom: 6px;
+      border-left: 2px solid transparent;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 24px;
+      font-size: 16px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    .nav-link.logout-btn {
+      margin-top: 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 25px;
+      color: #e0a1a1;
+    }
+
+    .nav-link.logout-btn:hover {
+      background: rgba(224, 161, 161, 0.1);
+      color: #ffbcbc;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 40px 48px;
+      min-height: 100vh;
+    }
+
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+    }
+
+    .profile-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 400;
+    }
+
+    .profile-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid #ece8e2;
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      margin-bottom: 24px;
+      color: var(--black);
+      border-bottom: 1px solid #f0ede8;
+      padding-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 18px;
+      background: #f7f4ef;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .input-group input:focus {
+      background: #fff;
+      border-color: var(--gold);
+    }
+
+    .input-group input:disabled {
+      background: #f0ede8;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--black);
+      color: var(--black);
+    }
+
+    .btn-outline:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-danger {
+      background: #fff;
+      border: 1px solid #e74c3c;
+      color: #e74c3c;
+    }
+
+    .btn-danger:hover {
+      background: #e74c3c;
+      color: #fff;
+    }
+
+    .toast {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 2000;
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 22px;
+      border-left: 3px solid var(--gold);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: 0.25s ease;
+      font-size: 12px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 40px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+      }
+
+      .sidebar ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 28px 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% set first_name = user.first_name or '' %}
+  {% set last_name = user.last_name or '' %}
+  {% set full_name = (first_name ~ ' ' ~ last_name).strip() or user.username or 'NOVE Member' %}
+  {% set role = user.role or 'Customer' %}
+
+  <div class="sidebar">
+    <div class="sidebar-logo">NOVE</div>
+    <div class="sidebar-profile">
+      <div class="avatar">
+        <img src="{{ url_for('static', filename='img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg') }}"
+          alt="{{ full_name }}">
+      </div>
+      <div class="user-name-display">{{ full_name }}</div>
+      <div class="user-role">{{ role }}</div>
+    </div>
+
+    <ul>
+      <li><a href="{{ url_for('customer_dashboard') }}" class="nav-link"><i class="fa-regular fa-compass"></i> Home</a></li>
+      <li><a href="{{ url_for('browse_bags') }}" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Browse Bags</a></li>
+      <li><a href="{{ url_for('product_details') }}" class="nav-link"><i class="fa-solid fa-image"></i> Product Details</a></li>
+      <li><a href="{{ url_for('search') }}" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
+      <li><a href="{{ url_for('cart') }}" class="nav-link"><i class="fa-solid fa-shopping-cart"></i> Cart</a></li>
+      <li><a href="{{ url_for('checkout') }}" class="nav-link"><i class="fa-regular fa-credit-card"></i> Checkout</a></li>
+      <li><a href="{{ url_for('my_orders') }}" class="nav-link"><i class="fa-solid fa-receipt"></i> My Orders</a></li>
+      <li><a href="{{ url_for('wishlist') }}" class="nav-link"><i class="fa-regular fa-heart"></i> Wishlist</a></li>
+      <li><a href="{{ url_for('profile') }}" class="nav-link active"><i class="fa-solid fa-user-circle"></i> Profile</a></li>
+      <li><a href="{{ url_for('logout') }}" class="nav-link logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+    </ul>
+  </div>
+
+  <main class="main-content">
+    <div class="profile-header">
+      <div>
+        <h1>My Profile</h1>
+        <p style="color: var(--gray); font-size: 13px;">Manage your account and preferences</p>
+      </div>
+      <button class="btn btn-outline" id="editProfileBtn">
+        <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+      </button>
+    </div>
+
+    <div class="profile-card">
+      <h2 class="section-title">Personal Information</h2>
+      <form id="profileForm">
+        <div class="form-grid">
+          <div class="input-group">
+            <label>First Name</label>
+            <input type="text" id="firstName" value="{{ first_name }}" disabled>
+          </div>
+          <div class="input-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName" value="{{ last_name }}" disabled>
+          </div>
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="email" value="{{ user.email }}" disabled>
+          </div>
+          <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" value="{{ user.phone }}" disabled>
+          </div>
+          <div class="input-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob" value="{{ user.dob }}" disabled>
+          </div>
+          <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username" value="{{ user.username }}" disabled>
+          </div>
+        </div>
+
+        <div class="btn-group" id="saveChangesGroup" style="display: none;">
+          <button type="button" class="btn btn-primary" id="saveChangesBtn">Save Changes</button>
+          <button type="button" class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="profile-card">
+      <h2 class="section-title">Account Security</h2>
+      <p style="color: var(--gray); font-size: 13px; margin-bottom: 20px;">Protect your account by regularly changing your password.</p>
+      <button class="btn btn-outline" id="changePwdModalBtn">Change Password</button>
+    </div>
+
+    <div class="profile-card" style="border-color: rgba(231, 76, 60, 0.2); background: rgba(231, 76, 60, 0.02);">
+      <h2 class="section-title" style="color: #e74c3c;">Danger Zone</h2>
+      <p style="color: var(--gray); font-size: 13px; margin-bottom: 20px;">Once you delete your account, there is no going back. Please be certain.</p>
+      <button class="btn btn-danger" id="deleteAccountBtn">Delete Account</button>
+    </div>
+  </main>
+
+  <!-- Change Password Modal -->
+  <div class="modal-overlay" id="pwdModal">
+    <div class="modal-card">
+      <h2 class="section-title">Change Password</h2>
+      <div class="input-group">
+        <label>Current Password</label>
+        <input type="password" id="currPwd" placeholder="••••••••">
+      </div>
+      <div class="input-group">
+        <label>New Password</label>
+        <input type="password" id="newPwd" placeholder="••••••••">
+      </div>
+      <div class="input-group">
+        <label>Confirm New Password</label>
+        <input type="password" id="confPwd" placeholder="••••••••">
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="confirmChangePwdBtn">Update Password</button>
+        <button class="btn btn-outline" id="closePwdModalBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const profileForm = document.getElementById('profileForm');
+    const inputs = profileForm.querySelectorAll('input');
+    const editBtn = document.getElementById('editProfileBtn');
+    const saveGroup = document.getElementById('saveChangesGroup');
+    const cancelBtn = document.getElementById('cancelEditBtn');
+    const saveBtn = document.getElementById('saveChangesBtn');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    editBtn.addEventListener('click', () => {
+      inputs.forEach(input => {
+        if (input.id !== 'email' && input.id !== 'username') {
+          input.disabled = false;
+        }
+      });
+      editBtn.style.display = 'none';
+      saveGroup.style.display = 'flex';
+      inputs[0].focus();
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      inputs.forEach(input => input.disabled = true);
+      editBtn.style.display = 'block';
+      saveGroup.style.display = 'none';
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      const data = {
+        first_name: document.getElementById('firstName').value,
+        last_name: document.getElementById('lastName').value,
+        phone: document.getElementById('phone').value,
+        dob: document.getElementById('dob').value
+      };
+
+      try {
+        const response = await fetch('/api/profile/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const res = await response.json();
+        if (res.success) {
+          showToast('Profile updated successfully');
+          setTimeout(() => location.reload(), 1500);
+        } else {
+          showToast(res.message);
+        }
+      } catch (err) {
+        showToast('Error connecting to server');
+      }
+    });
+
+    // Password Modal Logic
+    const pwdModal = document.getElementById('pwdModal');
+    document.getElementById('changePwdModalBtn').addEventListener('click', () => pwdModal.style.display = 'flex');
+    document.getElementById('closePwdModalBtn').addEventListener('click', () => pwdModal.style.display = 'none');
+
+    document.getElementById('confirmChangePwdBtn').addEventListener('click', async () => {
+      const current_password = document.getElementById('currPwd').value;
+      const new_password = document.getElementById('newPwd').value;
+      const confirm_password = document.getElementById('confPwd').value;
+
+      if (!current_password || !new_password || !confirm_password) {
+        showToast('Please fill all password fields');
+        return;
+      }
+
+      if (new_password !== confirm_password) {
+        showToast('New passwords do not match');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/profile/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ current_password, new_password, confirm_password })
+        });
+        const res = await response.json();
+        if (res.success) {
+          showToast('Password updated successfully');
+          pwdModal.style.display = 'none';
+        } else {
+          showToast(res.message);
+        }
+      } catch (err) {
+        showToast('Error updating password');
+      }
+    });
+
+    // Delete Account
+    document.getElementById('deleteAccountBtn').addEventListener('click', async () => {
+      if (confirm('Are you absolutely sure you want to delete your account? This action cannot be undone.')) {
+        try {
+          const response = await fetch('/api/profile/delete-account', { method: 'POST' });
+          const res = await response.json();
+          if (res.success) {
+            window.location.href = res.redirect_url;
+          } else {
+            showToast(res.message);
+          }
+        } catch (err) {
+          showToast('Error deleting account');
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

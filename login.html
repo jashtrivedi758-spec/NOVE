@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Sign In | NOVE</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a96e;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --charcoal: #2c2c2c;
+      --light-bg: #f5f2ed;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .login-card {
+      max-width: 450px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+      padding: 48px 44px;
+      border: 1px solid rgba(201, 169, 110, 0.2);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      letter-spacing: 0.3em;
+      color: var(--charcoal);
+      text-decoration: none;
+      font-weight: 300;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--charcoal);
+    }
+
+    .sub {
+      text-align: center;
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 32px;
+      letter-spacing: 0.05em;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--light-bg);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.1);
+      background: white;
+    }
+
+    .btn {
+      background: var(--charcoal);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      border-radius: 40px;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(201, 169, 110, 0.2);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .footer-links {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12px;
+      color: var(--gray);
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      padding-top: 24px;
+    }
+
+    .footer-links a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 4px;
+      transition: 0.2s;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .error-msg {
+      background: rgba(220, 53, 69, 0.08);
+      color: #dc3545;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-bottom: 24px;
+      text-align: center;
+      display: none;
+      border: 1px solid rgba(220, 53, 69, 0.1);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+      .login-card {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-card">
+    <div class="brand">
+      <a href="/">NOVE</a>
+    </div>
+    <h1>Welcome Back</h1>
+    <p class="sub">Sign in to your luxury account</p>
+
+    <div id="errorMsg" class="error-msg"></div>
+
+    <div class="input-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="email@example.com" autocomplete="email">
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <button class="btn" id="loginBtn">Sign In</button>
+
+    <div class="footer-links">
+      New to NOVE? <a href="/register">Join the Atelier</a>
+    </div>
+  </div>
+
+  <script>
+    const loginBtn = document.getElementById('loginBtn');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const errorMsg = document.getElementById('errorMsg');
+
+    function showError(message) {
+      errorMsg.textContent = message;
+      errorMsg.style.display = 'block';
+    }
+
+    async function handleLogin() {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!email || !password) {
+        showError('Please enter all credentials');
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+      loginBtn.disabled = true;
+      const originalText = loginBtn.textContent;
+      loginBtn.textContent = 'Verifying...';
+
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          window.location.href = data.redirect_url || '/customer/dashboard';
+        } else {
+          showError(data.message || 'Invalid credentials');
+        }
+      } catch (err) {
+        showError('Connection error. Please try again.');
+        console.error('Login error:', err);
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = originalText;
+      }
+    }
+
+    loginBtn.addEventListener('click', handleLogin);
+    
+    // Allow Enter key to submit
+    [emailInput, passwordInput].forEach(input => {
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleLogin();
+      });
+    });
+  </script>
+</body>
+
+</html>

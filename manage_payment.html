@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Payment Management | NOVE Admin</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a96e;
+      --black: #0a0a0a;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --sidebar-width: 280px;
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+      --success: #2ecc71;
+      --danger: #e74c3c;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f4f2ef;
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(145deg, #0c0c0c 0%, #111 100%);
+      color: var(--white);
+      padding: 32px 20px;
+      z-index: 1000;
+      overflow-y: auto;
+      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.35em;
+      text-align: center;
+      margin-bottom: 38px;
+      color: var(--gold);
+      display: block;
+      font-weight: 300;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sidebar-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 25px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid rgba(255, 215, 150, 0.65);
+      background: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .user-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .user-role {
+      font-size: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 18px;
+      color: #b0b0b0;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+      margin-bottom: 6px;
+      border-left: 2px solid transparent;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 24px;
+      font-size: 16px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    .nav-link.logout-btn {
+      margin-top: 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 25px;
+      color: #e0a1a1;
+    }
+
+    .nav-link.logout-btn:hover {
+      background: rgba(224, 161, 161, 0.1);
+      color: #ffbcbc;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 40px 48px;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      margin-bottom: 40px;
+    }
+
+    .header-section h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.3px;
+    }
+
+    .content-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      border: 1px solid #ece8e2;
+      margin-bottom: 40px;
+    }
+
+    .content-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .content-card h2 i {
+      color: var(--gold);
+    }
+
+    .gateways-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .gateway-card {
+      padding: 28px;
+      background: #f7f4ef;
+      border-radius: 20px;
+      border: 1px solid #ece8e2;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: var(--transition);
+    }
+
+    .gateway-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .gateway-icon {
+      font-size: 28px;
+      color: var(--gold);
+      width: 50px;
+      height: 50px;
+      background: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .gateway-info h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .gateway-status {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Transactions Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray);
+      border-bottom: 2px solid #f0ede8;
+    }
+
+    td {
+      padding: 20px 16px;
+      border-bottom: 1px solid #f0ede8;
+      vertical-align: middle;
+    }
+
+    .amount {
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .method-badge {
+      font-size: 10px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .method-cod { background: rgba(138, 138, 138, 0.1); color: var(--gray); }
+    .method-card { background: rgba(52, 152, 219, 0.1); color: #2980b9; }
+    .method-upi { background: rgba(46, 204, 113, 0.1); color: #27ae60; }
+
+    .date-text {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+      }
+
+      .sidebar ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 28px 20px 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% set first_name = current_user.first_name or '' %}
+  {% set full_name = (first_name ~ ' ' ~ (current_user.last_name or '')).strip() or current_user.username or 'Admin' %}
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">NOVE ADMIN</div>
+    <div class="sidebar-profile">
+      <div class="avatar">
+        <img src="{{ url_for('static', filename='img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg') }}" alt="Admin">
+      </div>
+      <div class="user-name">{{ full_name }}</div>
+      <div class="user-role">Administrator</div>
+    </div>
+
+    <ul>
+      <li><a href="{{ url_for('admin_dashboard') }}" class="nav-link"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+      <li><a href="{{ url_for('admin_manage_products') }}" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Products</a></li>
+      <li><a href="{{ url_for('admin_manage_categories') }}" class="nav-link"><i class="fa-solid fa-list"></i> Categories</a></li>
+      <li><a href="{{ url_for('admin_manage_orders') }}" class="nav-link"><i class="fa-solid fa-box-open"></i> Orders</a></li>
+      <li><a href="{{ url_for('admin_manage_customers') }}" class="nav-link"><i class="fa-solid fa-users"></i> Customers</a></li>
+      <li><a href="{{ url_for('admin_inventory') }}" class="nav-link"><i class="fa-solid fa-warehouse"></i> Inventory</a></li>
+      <li><a href="{{ url_for('admin_payments') }}" class="nav-link active"><i class="fa-solid fa-credit-card"></i> Payments</a></li>
+      <li><a href="{{ url_for('admin_offers') }}" class="nav-link"><i class="fa-solid fa-tag"></i> Offers</a></li>
+      <li><a href="{{ url_for('admin_reports') }}" class="nav-link"><i class="fa-solid fa-chart-line"></i> Reports</a></li>
+      <li><a href="{{ url_for('admin_profile') }}" class="nav-link"><i class="fa-solid fa-user-gear"></i> Profile</a></li>
+      <li><a href="{{ url_for('logout') }}" class="nav-link logout-btn"><i class="fa-solid fa-door-open"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="header-section">
+      <h1>Payment Systems</h1>
+      <p style="color: var(--gray); font-size: 13px; margin-top: 5px;">Managing the flow of luxury transactions.</p>
+    </div>
+
+
+    <div class="content-card">
+      <h2><i class="fa-solid fa-receipt"></i> Transaction History</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Method</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td><span style="font-weight: 600; font-size: 13px;">#{{ order.order_id }}</span></td>
+            <td>
+              <div style="font-weight: 500; font-size: 14px;">{{ order.customer.first_name }} {{ order.customer.last_name }}</div>
+              <div style="font-size: 11px; color: var(--gray);">{{ order.customer.email }}</div>
+            </td>
+            <td>
+              <span class="method-badge method-{{ order.payment_method }}">
+                {% if order.payment_method == 'cod' %}
+                  <i class="fa-solid fa-hand-holding-dollar"></i> COD
+                {% elif order.payment_method == 'card' %}
+                  <i class="fa-solid fa-credit-card"></i> Card
+                {% elif order.payment_method == 'upi' %}
+                  <i class="fa-solid fa-mobile-screen"></i> UPI
+                {% endif %}
+              </span>
+            </td>
+            <td><span class="amount">Rs. {{ "{:,.0f}".format(order.totals.total) }}</span></td>
+            <td><span class="date-text">{{ order.placed_at }}</span></td>
+            <td><span style="color: var(--success); font-weight: 600; font-size: 12px;"><i class="fa-solid fa-circle-check"></i> Paid</span></td>
+          </tr>
+          {% endfor %}
+          {% if not orders %}
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 40px; color: var(--gray);">No transactions found.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+
+</html>
